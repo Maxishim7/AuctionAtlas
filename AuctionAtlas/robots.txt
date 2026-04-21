@@ -1,0 +1,34 @@
+# Auction Atlas Robots.txt
+# Production Configuration
+# https://auctionatlas.co.za
+# Updated: 2026-04-17
+
+User-agent: *
+Allow: /
+
+# Block private directories and sensitive files
+Disallow: /data/
+Disallow: /includes/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /api/internal/
+Disallow: /generated/
+
+# Block internal/admin PHP files
+Disallow: /generate-pages.php
+Disallow: /lowercase.php
+Disallow: /sitemap.php
+Disallow: /500.php
+Disallow: /404.php
+Disallow: /router.php
+
+# Block sensitive file types
+Disallow: /*.env
+Disallow: /*.config
+Disallow: /*.log
+Disallow: /*.csv
+Disallow: /*.sql
+Disallow: /*.bak
+
+# Sitemap location
+Sitemap: https://auctionatlas.co.za/sitemap.xml

@@ -1,0 +1,61 @@
+Options -Indexes
+RewriteEngine On
+RewriteBase /
+
+# --- LiteSpeed compatibility ---
+<IfModule LiteSpeed>
+  RewriteEngine On
+</IfModule>
+
+# --- Static assets: never rewrite ---
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# --- Main pages (PHP files) ---
+RewriteRule ^/?$                      index.php [L,QSA,NC]
+RewriteRule ^sell/?$                  sell.php [L,QSA,NC]
+RewriteRule ^check/?$                 check.php [L,QSA,NC]
+RewriteRule ^seller-guides/?$         seller-guides.php [L,QSA,NC]
+RewriteRule ^seller-guide/?$          seller-guide.php [L,QSA,NC]
+RewriteRule ^best-auction-houses/?$   best-auction-houses.php [L,QSA,NC]
+RewriteRule ^directory/?$             directory.php [L,QSA,NC]
+RewriteRule ^education/?$             education.php [L,QSA,NC]
+RewriteRule ^fee-calculator/?$        fee-calculator.php [L,QSA,NC]
+RewriteRule ^scam-awareness/?$        scam-awareness.php [L,QSA,NC]
+RewriteRule ^prep-check/?$            prep-check.php [L,QSA,NC]
+RewriteRule ^risk-scanner/?$          risk-scanner.php [L,QSA,NC]
+RewriteRule ^compare/?$               compare.php [L,QSA,NC]
+RewriteRule ^compare-seo/?$           compare-seo.php [L,QSA,NC]
+RewriteRule ^blog/?$                  blog.php [L,QSA,NC]
+RewriteRule ^blog/([^/]+)/?$          blog-post.php?slug=$1 [L,QSA,NC]
+RewriteRule ^strategy-simulator/?$    strategy-simulator.php [L,QSA,NC]
+RewriteRule ^match/?$                 match.php [L,QSA,NC]
+RewriteRule ^submit-lead/?$           submit-lead.php [L,QSA,NC]
+RewriteRule ^admin-leads/?$           admin-leads.php [L,QSA,NC]
+
+# --- Category pages ---
+RewriteRule ^category/([^/]+)/?$      category.php?name=$1 [L,QSA,NC]
+
+# --- Auction house profile pages ---
+RewriteRule ^auctioneer/([^/]+)/?$    profile.php?auctioneer=$1 [L,QSA,NC]
+
+# --- Generated SEO pages (auctions) ---
+RewriteRule ^auctions/([^/]+)/?$      generated/auctions-$1.html [L,QSA,NC]
+
+# --- Generated SEO pages (auctioneers) ---
+RewriteRule ^auctioneers/([^/]+)/?$   generated/auctioneer-$1.html [L,QSA,NC]
+
+# --- API routes ---
+RewriteRule ^api/calendar/?$          api/calendar.php [L,QSA,NC]
+
+# --- Sitemap and robots ---
+RewriteRule ^sitemap\.xml/?$          sitemap.php [L,QSA,NC]
+RewriteRule ^robots\.txt/?$           robots.txt [L,QSA,NC]
+
+# --- Fallback: if file exists in root, serve it ---
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ - [L]
+
+# --- Fallback to PHP router for programmatic SEO ---
+RewriteRule ^(.*)$ router.php?route=$1 [L,QSA,NC]
